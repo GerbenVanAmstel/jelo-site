@@ -283,3 +283,37 @@ STEPS = [
     ("We agree the design", "We’ll go through the design with you so you know exactly how it will look before anything is printed."),
     ("We print & you collect", "Your order is printed or embroidered and we’ll let you know as soon as it’s ready."),
 ]
+
+# ---------------------------------------------------------------------------
+# Area photos: one hero per area, and one per area + topic page
+# (files in assets/images/local/, named region-<area>.webp and <area>-<topic>.webp)
+# ---------------------------------------------------------------------------
+REGION_IMAGES = {
+    "colchester": "Three small-business owners outside a shop on a historic high street, wearing custom printed t-shirts, a sweatshirt and an apron",
+    "chelmsford": "A café team in matching burgundy printed t-shirts and cream aprons, laughing behind the counter",
+    "ipswich": "Three friends on a waterfront quayside with sailing boats behind, wearing a printed hoodie, t-shirt and sweatshirt",
+}
+
+LOCAL_IMAGES = {
+    ("colchester", "hen-parties"): "A hen party walking arm in arm down a historic Tudor street in matching printed crown t-shirts",
+    ("chelmsford", "hen-parties"): "A hen party having a riverside picnic in matching printed cherry t-shirts",
+    ("ipswich", "hen-parties"): "A hen party raising cocktails on a marina terrace in matching printed sparkle t-shirts",
+    ("colchester", "stag-parties"): "A stag party in a traditional pub wearing matching printed moustache t-shirts",
+    ("chelmsford", "stag-parties"): "A stag party on a golf course wearing matching printed golf-flag t-shirts",
+    ("ipswich", "stag-parties"): "A stag party on a boat on the estuary wearing matching printed anchor t-shirts",
+    ("colchester", "funwear"): "Four friends on a charity fun run past old stone walls, in novelty printed t-shirts",
+    ("chelmsford", "funwear"): "A pub quiz team cheering in matching printed lightbulb t-shirts",
+    ("ipswich", "funwear"): "Three friends with ice creams by colourful beach huts, in novelty printed t-shirts",
+    ("colchester", "workwear"): "Two oyster bar workers on a harbour in branded burgundy polos and aprons",
+    ("chelmsford", "workwear"): "A gardening team by their van in branded jackets and printed t-shirts",
+    ("ipswich", "workwear"): "Two boatyard workers in a marina wearing branded jackets and embroidered hoodies",
+    ("colchester", "fun-stuff"): "A woman at a farmers market carrying a printed strawberry tote bag and wearing a printed cap",
+    ("chelmsford", "fun-stuff"): "A dad and daughter baking in matching personalised printed aprons",
+    ("ipswich", "fun-stuff"): "A man walking his dog on the seafront with a printed tote bag, cap and dog bandana",
+    ("colchester", "baby-showers"): "A mum-to-be at a garden baby shower holding up a printed baby bodysuit",
+    ("chelmsford", "baby-showers"): "A flat lay of printed baby bodysuits, socks and a gift box for a baby shower",
+    ("ipswich", "baby-showers"): "A baby shower afternoon tea with friends in matching printed t-shirts",
+    ("colchester", "toddler-pyjamas"): "Two toddlers opening presents on Christmas morning in matching printed reindeer pyjamas",
+    ("chelmsford", "toddler-pyjamas"): "A toddler at bedtime with a book, in printed owl-and-moon pyjamas",
+    ("ipswich", "toddler-pyjamas"): "A toddler and sibling in a blanket fort wearing printed whale and lighthouse pyjamas",
+}

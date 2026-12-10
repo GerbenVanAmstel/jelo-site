@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content import SITE, REGIONS, TOPICS, SERVICES, STEPS  # noqa: E402
+from content import SITE, REGIONS, TOPICS, SERVICES, STEPS, REGION_IMAGES, LOCAL_IMAGES  # noqa: E402
 
 SPRITE = open(os.path.join(HERE, "sprite.html"), encoding="utf-8").read()
 TODAY = datetime.date.today().isoformat()
@@ -321,9 +321,10 @@ def topic_cards(region=None):
     for t in TOPICS:
         href = f'/{region["slug"]}/{t["slug"]}/' if region else f'/{t["slug"]}/'
         title = t["name"]
+        img, alt = (f'local/{region["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(region["slug"], t["slug"])]) if region else (t["image"], t["alt"])
         cards.append(f"""          <li>
             <a class="card card--link" href="{href}">
-              <img class="card__img" src="/assets/images/{t["image"]}" width="900" height="600" alt="{e(t["alt"])}" loading="lazy">
+              <img class="card__img" src="/assets/images/{img}" width="900" height="600" alt="{e(alt)}" loading="lazy">
               <h3>{e(title)}</h3>
               <p>{e(t["card"])}</p>
               <span class="card__more">Find out more <span aria-hidden="true">→</span></span>
@@ -475,10 +476,9 @@ def build_region(r):
     path = f'/{r["slug"]}/'
     items = [("Home", "/"), (r["name"], None)]
     hero = page_hero(items, f"{r['name']}, {r['county']}", f"Custom printing & personalised apparel in {r['name']}.",
-                     r["intro"], "hero-team.webp",
-                     "Three people in a print workshop wearing custom printed t-shirts and a hoodie with bold graphic designs")
-    hero = hero.replace('hero__img--wide" src="/assets/images/hero-team.webp" width="900" height="600"',
-                        'hero__img--wide" src="/assets/images/hero-team.webp" width="1000" height="1000"')
+                     r["intro"], f'local/region-{r["slug"]}.webp', REGION_IMAGES[r["slug"]])
+    hero = hero.replace(f'hero__img--wide" src="/assets/images/local/region-{r["slug"]}.webp" width="900" height="600"',
+                        f'hero__img--wide" src="/assets/images/local/region-{r["slug"]}.webp" width="1000" height="1000"')
     towns = "".join(f"<li>{e(x)}</li>" for x in r["towns"])
     body = "\n\n".join([
         hero,
@@ -518,7 +518,8 @@ def build_local(t, r, idx):
     other_topics = [(f"{x['name']} in {r['name']}", f'/{r["slug"]}/{x["slug"]}/') for x in TOPICS if x is not t]
     other_regions = [(f"{t['name']} in {x['name']}", f'/{x["slug"]}/{t["slug"]}/') for x in REGIONS if x is not r]
     body = "\n\n".join([
-        page_hero(items, f"{t['eyebrow']} · {r['name']}", fill(t["h1_local"], r), lead, t["image"], t["alt"]),
+        page_hero(items, f"{t['eyebrow']} · {r['name']}", fill(t["h1_local"], r), lead,
+                  f'local/{r["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(r["slug"], t["slug"])]),
         ideas_section(t, f"What we can print for you in {r['name']}."),
         steps_section(),
         f"""    <section class="section section--warm">
