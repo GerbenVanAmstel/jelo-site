@@ -297,3 +297,97 @@ a { color: inherit; }
   .btn--large { padding: 18px 28px; font-size: 18px; }
   .footer__cols { flex-direction: column; }
 }
+
+/* ---------- Sub-pages ---------- */
+.container--narrow { max-width: calc(860px + 2 * 40px); }
+.section--warm { background: var(--warm); }
+
+.crumbs { font-size: 15px; color: var(--grey); margin-bottom: 28px; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--red); text-decoration: underline; }
+.crumbs span[aria-hidden] { margin: 0 6px; opacity: 0.5; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+
+.hero--page { padding-top: 32px; padding-bottom: 96px; }
+.hero--page h1 { font-size: clamp(40px, 5vw, 64px); }
+.hero__img--wide { aspect-ratio: 3 / 2; object-position: center; }
+.hero__text--center { align-items: center; text-align: center; margin: 0 auto; max-width: 640px; padding: 48px 0; }
+.notfound__eye { width: 96px; height: auto; --eye-white: var(--red); --eye-pupil: var(--warm); }
+
+/* Cards that link somewhere */
+.services > li { display: flex; }
+.services > li > .card { flex: 1; }
+.card--link { text-decoration: none; color: inherit; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.card--link:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
+.card--link:hover h3 { color: var(--red); }
+.card__more { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 16px; color: var(--red); }
+.card--plain { padding-top: 32px; }
+
+/* What we can print on */
+.garments { margin-top: 48px; display: flex; flex-direction: column; gap: 14px; }
+.garments h3 { font-size: 20px; font-weight: 700; }
+.garments ul { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.garments li { font-weight: 500; }
+.garments li:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--red); font-weight: 800; }
+.garments p { color: var(--grey); font-size: 17px; }
+.garments a { color: var(--red); font-weight: 600; }
+
+/* FAQ */
+.faq { display: flex; flex-direction: column; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+.faq details { border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 22px 40px 22px 0;
+  font-size: 20px;
+  font-weight: 700;
+  position: relative;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--red);
+}
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 0 24px; color: var(--grey); max-width: 40em; }
+
+/* Lists of links (areas, related pages) */
+.link-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 24px; }
+.link-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+}
+.link-list a:hover { color: var(--red); }
+.link-list a > span:last-child { color: var(--red); }
+.link-list--areas a { font-size: 26px; font-weight: 800; padding: 24px 0; }
+.link-list--areas small { display: block; font-size: 15px; font-weight: 500; color: var(--grey); margin-top: 2px; }
+
+/* Nearby towns */
+.towns { display: flex; flex-wrap: wrap; gap: 8px 0; font-weight: 600; font-size: 18px; }
+.towns li:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--red); font-weight: 800; }
+
+@media (max-width: 960px) {
+  .link-list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .hero--page { padding-bottom: 64px; }
+  .crumbs { margin-bottom: 20px; font-size: 14px; }
+  .link-list { grid-template-columns: 1fr; gap: 0; }
+  .faq summary { font-size: 18px; }
+  .link-list--areas a { font-size: 22px; }
+}
+
+.nowrap { white-space: nowrap; }

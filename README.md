@@ -1,10 +1,13 @@
 # jelo.design
 
-A simple one-page website for Jelo: plain HTML and CSS, no build step. It's set up for GitHub Pages with the custom domain `jelo.design`.
+The website for Jelo: plain HTML and CSS on GitHub Pages, with the custom domain `jelo.design`. All pages are generated from one template by a small Python script, so they always share the same menu, footer and style.
 
 ## Files
 
-- `index.html`: the page itself (all text lives here)
+- `_build/content.py`: **all the words on the site**: areas, topics, ideas, FAQs, phone and email
+- `_build/build.py`: the generator that turns `content.py` into the pages
+- `index.html` and the page folders (`colchester/`, `hen-parties/`, `colchester/hen-parties/` …): generated pages, don't edit them by hand
+- `sitemap.xml`, `robots.txt`, `404.html`: generated too
 - `styles.css`: colours, fonts and layout
 - `CNAME`: tells GitHub Pages to use `jelo.design`
 - `assets/favicon.svg`: the browser tab icon (the eye)
@@ -34,10 +37,21 @@ Remove any other A records for `@` that the registrar added by default (often a 
 
 DNS changes can take anywhere from a few minutes to a few hours. Once GitHub sees the domain working, go back to **Settings → Pages** and tick **Enforce HTTPS** (it may take a little while before that option becomes available).
 
+## Pages
+
+- `/`: homepage
+- `/colchester/`, `/chelmsford/`, `/ipswich/`: one page per area
+- `/hen-parties/`, `/stag-parties/`, `/funwear/`, `/workwear/`, `/fun-stuff/`, `/baby-showers/`, `/toddler-pyjamas/`: one page per topic
+- `/colchester/hen-parties/` etc.: one page per topic in each area (21 pages)
+
 ## Making changes
 
-- **Text:** edit `index.html`. Each section is marked (hero, services, how it works, contact, footer).
-- **Phone number:** it appears several times. Search for `07395` (shown text) and `+447395441006` (the tap-to-call links).
-- **Colours:** the brand red and other colours are at the top of `styles.css`.
+1. Edit `_build/content.py` (text, phone number, email, areas, topics).
+2. Run `python3 _build/build.py` from the repository folder. It rebuilds every page, the sitemap and the 404 page.
+3. Commit and push. GitHub Pages republishes in about a minute.
 
-To preview locally, open `index.html` in a browser.
+- **New area or topic:** add an entry to `REGIONS` or `TOPICS` in `content.py`, add its photo to `assets/images/`, then rebuild. The footer, links and sitemap update automatically.
+- **Photos:** the images in `assets/images/` are AI-generated examples. Replace a file with your own photo of the same name (around 900 × 600 px, WebP or JPG renamed in the code) to swap it.
+- **Colours and layout:** `styles.css`.
+
+To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
