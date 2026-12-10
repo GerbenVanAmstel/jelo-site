@@ -9,6 +9,7 @@ A simple one-page website for Jelo: plain HTML and CSS, no build step. It's set 
 - `CNAME`: tells GitHub Pages to use `jelo.design`
 - `assets/favicon.svg`: the browser tab icon (the eye)
 - `assets/jelo-logo.svg`: the original logo file
+- `assets/images/`: the hero and service photos (AI-generated examples; swap in your own photos with the same file names to replace them)
 
 ## Publish on GitHub Pages
 
