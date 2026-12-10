@@ -458,18 +458,19 @@ a { color: inherit; }
 .no-js .printshow__sticky { position: static; height: auto; padding: 120px 0; }
 
 @media (max-width: 960px) {
-  .printshow { height: 280vh; }
+  /* mobile: a normal block that plays on a loop, no scroll-jacking */
+  .printshow { height: auto; }
   .printshow__inner { grid-template-columns: 1fr; gap: 20px; justify-items: center; }
   .printshow__text { max-width: none; width: 100%; gap: 8px; }
   .printshow__text .eyebrow { display: none; }
   .printshow__text h2 { font-size: 28px; }
-  .printshow__steps { margin-top: 4px; gap: 0; }
+  .printshow__steps { margin-top: 4px; gap: 0; min-height: 78px; }
   .printshow__steps li { display: none; padding: 6px 0; }
   .printshow__steps li.is-on { display: flex; }
   .printshow__steps h3 { font-size: 19px; }
   .printshow__steps p { font-size: 15px; }
-  .printshow__sticky { align-items: flex-start; padding-top: 100px; }
-  .printshow__frame { height: auto; width: min(100%, calc(56svh * 0.8)); border-radius: 24px; }
+  .printshow__sticky, .printshow.is-static .printshow__sticky { position: static; height: auto; display: block; padding: 72px 0 24px; overflow: visible; }
+  .printshow__frame { height: auto; width: min(100%, 480px); border-radius: 24px; }
   .printshow.is-static .printshow__steps li, .no-js .printshow__steps li { display: flex; }
 }
 

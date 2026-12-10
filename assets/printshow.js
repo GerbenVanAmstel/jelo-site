@@ -13,6 +13,26 @@ if (section) {
   const canvas = section.querySelector('.printshow__canvas');
   const img = section.querySelector('.printshow__img');
   const coarse = window.matchMedia('(pointer: coarse)').matches;
+  // phones and small tablets: play on a loop like a gif instead of tying it to scroll
+  const loopMQ = window.matchMedia('(max-width: 960px)');
+  let loop = loopMQ.matches;
+  let loopT = 0;
+  loopMQ.addEventListener?.('change', (e) => { loop = e.matches; loopT = 0; });
+
+  // loop timeline (seconds): plain + crop marks, print sweep, hold, ink fades, restart
+  const CYCLE = 8.6;
+  const loopState = (t) => {
+    t %= CYCLE;
+    if (t < 0.9) return [0.16 * (t / 0.9), 1];
+    if (t < 5.0) {
+      const k = (t - 0.9) / 4.1;
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      return [0.16 + 0.84 * e, 1];
+    }
+    if (t < 7.6) return [1, 1];
+    if (t < 8.3) return [1, 1 - (t - 7.6) / 0.7];
+    return [0, 0];
+  };
 
   const progressOf = () => {
     const r = section.getBoundingClientRect();
@@ -32,9 +52,9 @@ if (section) {
   } else {
     // captions follow scroll even if WebGL never starts
     let raf = 0;
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; setStep(progressOf()); }); };
+    const onScroll = () => { if (loop) return; if (!raf) raf = requestAnimationFrame(() => { raf = 0; setStep(progressOf()); }); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    setStep(progressOf());
+    setStep(loop ? 0 : progressOf());
 
     // start WebGL when the section gets close
     const io = new IntersectionObserver((en) => {
@@ -91,6 +111,7 @@ uniform float uP;        // scroll progress 0..1
 uniform float uTime;
 uniform vec2  uPupil;    // pupil offset, logo units
 uniform float uRadius;
+uniform float uFade;     // ink opacity (loop restart)
 
 const vec3 CREAM = vec3(0.965, 0.953, 0.937);
 const vec3 RED   = vec3(0.584, 0.0, 0.0);
@@ -151,12 +172,12 @@ void main() {
   float shade = clamp(mix(1.0, lb / max(LB(focus, px * 6.0), 0.03), 0.8), 0.7, 1.2);
   float grain = (l0 - lb) * 0.35;
   vec3 col = photo;
-  col = mix(col, CREAM * shade + grain, letters * dots * 0.94);
-  col = mix(col, CREAM * shade + grain, pupil * dots * 0.96);
+  col = mix(col, CREAM * shade + grain, letters * dots * 0.94 * uFade);
+  col = mix(col, CREAM * shade + grain, pupil * dots * 0.96 * uFade);
 
   // a soft sheen sweeps over the fresh ink once printing ends
   float sweep = mix(-0.4, 1.6, smoothstep(0.66, 0.82, uP));
-  float ink = max(letters, pupil) * dots;
+  float ink = max(letters, pupil) * dots * uFade;
   col += exp(-pow((q.x * 0.9 + q.y * 0.35 - sweep) * 5.0, 2.0)) * ink * 0.18;
 
   // the print head: a thin red light with a white core across the chest
@@ -204,6 +225,7 @@ void main() {
           uTime: { value: 0, type: 'f32' },
           uPupil: { value: [0, 0], type: 'vec2<f32>' },
           uRadius: { value: 32, type: 'f32' },
+          uFade: { value: 1, type: 'f32' },
         },
       },
     });
@@ -238,13 +260,25 @@ void main() {
     }, { passive: true });
 
     let visible = true, p = progressOf(), t = 0, last = performance.now();
-    new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(section);
+    new IntersectionObserver((en) => {
+      const v = en[0].isIntersecting;
+      if (v && !visible) loopT = 0;   // start the loop from the beginning each time it comes into view
+      visible = v;
+    }, { threshold: 0.25 }).observe(section);
     const frameLoop = (now) => {
       requestAnimationFrame(frameLoop);
       if (!visible) { last = now; return; }
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now; t += dt;
-      p += (progressOf() - p) * (1 - Math.pow(0.0005, dt));
+      let fade = 1;
+      if (loop) {
+        loopT += dt;
+        [p, fade] = loopState(loopT);
+        setStep(p);
+      } else {
+        p += (progressOf() - p) * (1 - Math.pow(0.0005, dt));
+      }
+      u.uFade = fade;
       if (coarse) { look.tx = Math.sin(t * 0.6) * 3.0; look.ty = Math.sin(t * 0.43) * 1.0; }
       look.x += (look.tx - look.x) * (1 - Math.pow(0.002, dt));
       look.y += (look.ty - look.y) * (1 - Math.pow(0.002, dt));
