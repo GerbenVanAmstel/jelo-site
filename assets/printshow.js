@@ -13,11 +13,9 @@ if (section) {
   const canvas = section.querySelector('.printshow__canvas');
   const img = section.querySelector('.printshow__img');
   const coarse = window.matchMedia('(pointer: coarse)').matches;
-  // phones and small tablets: play on a loop like a gif instead of tying it to scroll
-  const loopMQ = window.matchMedia('(max-width: 960px)');
-  let loop = loopMQ.matches;
+  // plays on a loop like a gif while in view, on every screen size (not tied to scroll)
+  const loop = true;
   let loopT = 0;
-  loopMQ.addEventListener?.('change', (e) => { loop = e.matches; loopT = 0; });
 
   // loop timeline (seconds): plain + crop marks, print sweep, hold, ink fades, restart
   const CYCLE = 8.6;

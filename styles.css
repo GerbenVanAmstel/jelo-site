@@ -430,8 +430,8 @@ a { color: inherit; }
 /* ==========================================================================
    From plain to printed (homepage scroll scene)
    ========================================================================== */
-.printshow { position: relative; height: 320vh; background: var(--white); }
-.printshow__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.printshow { position: relative; background: var(--white); }
+.printshow__sticky { display: flex; align-items: center; padding: 120px 0; }
 .printshow__inner { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; }
 .printshow__text { display: flex; flex-direction: column; gap: 20px; max-width: 460px; }
 .printshow__text h2 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
