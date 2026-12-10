@@ -52,6 +52,11 @@ if (section) {
     const box = () => frame.getBoundingClientRect();
     await app.init({ canvas, width: box().width, height: box().height, backgroundAlpha: 0, antialias: false, autoDensity: true, resolution: dpr, autoStart: false, preference: 'webgl', powerPreference: 'low-power' });
 
+    // the canvas is display-only: never let it block scrolling on touch screens
+    if (app.renderer.events) app.renderer.events.autoPreventDefault = false;
+    canvas.style.touchAction = 'auto';
+    canvas.style.pointerEvents = 'none';
+
     const photo = await Assets.load(img.currentSrc || img.src);
 
     // logo masks: letters in red channel, the eye's white in green

@@ -446,7 +446,7 @@ a { color: inherit; }
 .printshow__bar i { display: block; height: 100%; background: var(--red); transform-origin: left; transform: scaleX(0); }
 .printshow__frame { position: relative; height: min(80vh, 760px); height: min(80svh, 760px); aspect-ratio: 4 / 5; border-radius: 32px; overflow: hidden; background: #e7e0d7; }
 .printshow__img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.printshow__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.printshow__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: auto !important; }
 .printshow__logo { position: absolute; left: 32.8%; width: 37%; top: 50.3%; height: auto; fill: var(--warm); opacity: 0; }
 .printshow.has-gl .printshow__img { visibility: hidden; }
 .printshow.is-static .printshow__logo, .no-js .printshow__logo { opacity: 0.94; }
