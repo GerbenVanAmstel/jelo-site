@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class="no-js">
 <head>
+  <script>document.documentElement.className = "js";</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Personalised gifts in Colchester | Jelo</title>
@@ -16,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=be46bb9f">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jelo.design/"}, {"@type": "ListItem", "position": 2, "name": "Colchester", "item": "https://jelo.design/colchester/"}, {"@type": "ListItem", "position": 3, "name": "Fun Stuff", "item": "https://jelo.design/colchester/fun-stuff/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you print a photo of my pet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Send us a clear photo and we’ll talk about the best way to print it."}}, {"@type": "Question", "name": "Do you print on things other than clothing?", "acceptedAnswer": {"@type": "Answer", "text": "We print tote bags, aprons and caps as well as clothing. Call us if you have something else in mind."}}, {"@type": "Question", "name": "Can I order just one as a gift?", "acceptedAnswer": {"@type": "Answer", "text": "Give us a call and tell us what you’re after. We’re happy to talk about one-off gifts."}}, {"@type": "Question", "name": "Do you cover Wivenhoe, Tiptree and West Mersea?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We print for customers across Colchester and nearby, including Wivenhoe, Tiptree, West Mersea, Coggeshall, Brightlingsea and Manningtree. Give us a call to talk about collection or delivery."}}]}</script>
 </head>
@@ -30,6 +31,7 @@
       <path d="M 254.65 20.25 C 265.20 20.25 275.55 21.90 284.30 27.82 C 292.83 33.57 298.29 42.73 298.29 53.10 C 298.30 63.47 292.85 72.64 284.33 78.41 C 275.58 84.33 265.24 86.00 254.69 86.00 C 244.14 86.01 233.79 84.35 225.04 78.44 C 216.52 72.68 211.06 63.52 211.05 53.15 C 211.04 42.78 216.50 33.61 225.01 27.85 C 233.76 21.93 244.10 20.26 254.65 20.25 Z M 236.82 51.89 C 240.40 58.62 247.03 62.34 254.60 62.34 C 262.17 62.34 268.80 58.63 272.39 51.90 C 268.80 45.18 262.18 41.46 254.61 41.45 C 247.04 41.45 240.41 45.17 236.82 51.89 Z"/>
       <circle cx="254.59" cy="51.84" r="7.67"/>
     </symbol>
+    <clipPath id="eye-clip"><path d="M 236.82 51.89 C 240.40 58.62 247.03 62.34 254.60 62.34 C 262.17 62.34 268.80 58.63 272.39 51.90 C 268.80 45.18 262.18 41.46 254.61 41.45 C 247.04 41.45 240.41 45.17 236.82 51.89 Z"/></clipPath>
     <symbol id="eye" viewBox="236.82 41.45 35.57 20.89">
       <path d="M 236.82 51.89 C 240.40 58.62 247.03 62.34 254.60 62.34 C 262.17 62.34 268.80 58.63 272.39 51.90 C 268.80 45.18 262.18 41.46 254.61 41.45 C 247.04 41.45 240.41 45.17 236.82 51.89 Z" style="fill: var(--eye-white, #fff)"/>
       <circle cx="254.59" cy="51.89" r="7.67" style="fill: var(--eye-pupil, #950000)"/>
@@ -216,7 +218,7 @@
     <section id="contact" class="section">
       <div class="container">
         <div class="cta-box">
-          <svg class="cta-box__eye" viewBox="0 0 35.57 20.89" aria-hidden="true"><use href="#eye"/></svg>
+          <svg class="cta-box__eye eye" viewBox="236.82 41.45 35.57 20.89" aria-hidden="true"><path d="M 236.82 51.89 C 240.40 58.62 247.03 62.34 254.60 62.34 C 262.17 62.34 268.80 58.63 272.39 51.90 C 268.80 45.18 262.18 41.46 254.61 41.45 C 247.04 41.45 240.41 45.17 236.82 51.89 Z" style="fill: var(--eye-white, #fff)"/><g clip-path="url(#eye-clip)"><circle class="eye__pupil" cx="254.59" cy="51.89" r="7.67" style="fill: var(--eye-pupil, #950000)"/></g></svg>
           <h2>Got something to print?</h2>
           <p>Give us a call and tell us what you have in mind. Prefer to write it down? Send us an email.</p>
           <div class="cta-row cta-row--center">
@@ -268,5 +270,6 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/assets/site.js?v=b1c7db20" defer></script>
 </body>
 </html>

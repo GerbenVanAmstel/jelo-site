@@ -16,6 +16,17 @@ from content import SITE, REGIONS, TOPICS, SERVICES, STEPS  # noqa: E402
 
 SPRITE = open(os.path.join(HERE, "sprite.html"), encoding="utf-8").read()
 TODAY = datetime.date.today().isoformat()
+
+
+def version(rel):
+    import hashlib
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+V_CSS = version("styles.css")
+V_SITE = version("assets/site.js")
+V_PRINT = version("assets/printshow.js")
 PAGES = []  # (path, priority) for the sitemap
 
 
@@ -39,7 +50,11 @@ def fill(text, region):
 
 PHONE_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>'
 LOGO = '<svg class="logo{cls}" viewBox="0 0 300 88" role="img" aria-label="Jelo"><use href="#jelo-logo"/></svg>'
-EYE = '<svg class="{cls}" viewBox="0 0 35.57 20.89" aria-hidden="true"><use href="#eye"/></svg>'
+EYE = ('<svg class="{cls} eye" viewBox="236.82 41.45 35.57 20.89" aria-hidden="true">'
+       '<path d="M 236.82 51.89 C 240.40 58.62 247.03 62.34 254.60 62.34 C 262.17 62.34 268.80 58.63 272.39 51.90 '
+       'C 268.80 45.18 262.18 41.46 254.61 41.45 C 247.04 41.45 240.41 45.17 236.82 51.89 Z" style="fill: var(--eye-white, #fff)"/>'
+       '<g clip-path="url(#eye-clip)"><circle class="eye__pupil" cx="254.59" cy="51.89" r="7.67" style="fill: var(--eye-pupil, #950000)"/></g>'
+       '</svg>')
 TEL = f'tel:{SITE["phone_link"]}'
 
 
@@ -50,16 +65,18 @@ def call_button(extra=""):
 # ---------------------------------------------------------------------------
 # Page shell
 # ---------------------------------------------------------------------------
-def page(path, title, description, body, jsonld=None, priority="0.7"):
+def page(path, title, description, body, jsonld=None, priority="0.7", scripts=""):
     url = SITE["domain"] + path
     ld = ""
     if jsonld:
         ld = "\n".join(f'  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     topic_links = "\n".join(f'            <li><a href="/{t["slug"]}/">{e(t["name"])}</a></li>' for t in TOPICS)
     region_links = "\n".join(f'            <li><a href="/{r["slug"]}/">{e(r["name"])}</a></li>' for r in REGIONS)
+    extra_scripts = "\n" + scripts if scripts else ""
     doc = f"""<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class="no-js">
 <head>
+  <script>document.documentElement.className = "js";</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
@@ -75,7 +92,7 @@ def page(path, title, description, body, jsonld=None, priority="0.7"):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v={V_CSS}">
 {ld}
 </head>
 <body>
@@ -134,6 +151,7 @@ def page(path, title, description, body, jsonld=None, priority="0.7"):
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/assets/site.js?v={V_SITE}" defer></script>{extra_scripts}
 </body>
 </html>
 """
@@ -314,6 +332,36 @@ def topic_cards(region=None):
     return '        <ul class="services">\n' + "\n".join(cards) + "\n        </ul>"
 
 
+def printshow_section():
+    steps = [
+        ("Plain workwear", "Start with the garments your team already likes, or ask us to suggest some."),
+        ("Your logo goes on", "We print or embroider your design, exactly where we agreed it would go."),
+        ("Ready to wear", "Your whole team looks the part, from the first shift."),
+    ]
+    items = "\n".join(
+        f"""            <li{' class="is-on"' if i == 1 else ''}><span class="printshow__n">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>"""
+        for i, (t, d) in enumerate(steps, 1))
+    return f"""    <section class="printshow" aria-label="From plain workwear to printed">
+      <div class="printshow__sticky">
+        <div class="container printshow__inner">
+          <div class="printshow__text">
+            <p class="eyebrow">From plain to printed</p>
+            <h2>Watch your logo go on.</h2>
+            <ol class="printshow__steps">
+{items}
+            </ol>
+            <div class="printshow__bar" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="printshow__frame">
+            <img class="printshow__img" src="/assets/images/print-worker.webp" srcset="/assets/images/print-worker-640.webp 640w, /assets/images/print-worker.webp 1024w" sizes="(max-width: 960px) 80vw, 40vw" width="1024" height="1280" alt="A man in a charcoal sweatshirt in a print workshop, with the Jelo logo printed on his chest" loading="lazy">
+            <svg class="printshow__logo" viewBox="0 0 300 88" aria-hidden="true"><use href="#jelo-logo"/></svg>
+            <canvas class="printshow__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
@@ -344,11 +392,13 @@ def build_home():
         <div class="hero__art">
           <img class="hero__img" src="/assets/images/hero-team.webp" width="1000" height="1000" alt="Three people in a print workshop wearing custom printed t-shirts and a hoodie with bold graphic designs" fetchpriority="high">
           <div class="hero__badge" aria-hidden="true">
-            <svg viewBox="0 0 35.57 20.89"><use href="#eye"/></svg>
+            {EYE.format(cls="hero__eye")}
           </div>
         </div>
       </div>
     </section>
+
+{printshow_section()}
 
     <section id="services" class="section">
       <div class="container">
@@ -402,7 +452,7 @@ def build_home():
     }
     page("/", "Jelo — Custom printing & personalised apparel",
          f"Jelo prints workwear, custom t-shirts, hoodies and personalised apparel in Colchester, Chelmsford and Ipswich. Call {SITE['phone_display']}.",
-         body, [org], priority="1.0")
+         body, [org], priority="1.0", scripts=f'  <script type="module" src="/assets/printshow.js?v={V_PRINT}"></script>')
 
 
 def build_topic(t):
